@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Квиз «Почему выпадают волосы»</title>
+<!-- Link preview (Telegram, Facebook, Instagram, WhatsApp) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Оля Евмина · Роскошные волосы">
+<meta property="og:url" content="https://quiz.olaevmi.com/r">
+<meta property="og:title" content="Квиз «Почему выпадают волосы»">
+<meta property="og:description" content="Ответь на несколько вопросов и узнай, почему выпадают волосы именно у тебя.">
+<meta property="og:image" content="https://quiz.olaevmi.com/og-preview.jpg">
+<meta property="og:image:secure_url" content="https://quiz.olaevmi.com/og-preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1179">
+<meta property="og:image:height" content="1725">
+<meta property="og:image:alt" content="Квиз «Почему выпадают волосы»">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://quiz.olaevmi.com/og-preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one narrow frosted card floating on a lavender-blush haze (the brand's #aca1d5), one question per screen */
+:root{
+  --bg:#f4f1fb; --haze1:#cfc6ee; --haze2:#f6cfdc; --haze3:#e4ddf7;
+  --card:rgba(255,255,255,.78); --solid:#ffffff; --ink:#221a3a; --muted:#6b6487; --line:#e0daf2;
+  --accent:#5b45b0; --on-accent:#ffffff; --accent-soft:#ece7fb; --lav:#aca1d5;
+  --sage:#4f7a68; --sage-soft:#e2efe9; --warn:#a0602f; --warn-soft:#fbeee3;
+  --display:"Unbounded", "Manrope", system-ui, sans-serif;
+  --body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141122; --haze1:#3b2f6e; --haze2:#5a2a4a; --haze3:#251d45;
+  --card:rgba(30,25,52,.78); --solid:#1e1934; --ink:#f1edff; --muted:#aea6cc; --line:#3a3260;
+  --accent:#b9a8f2; --on-accent:#1a1430; --accent-soft:#2c2452; --lav:#aca1d5;
+  --sage:#9cd0b8; --sage-soft:#1d3029; --warn:#f0b787; --warn-soft:#3a2a1f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141122; --haze1:#3b2f6e; --haze2:#5a2a4a; --haze3:#251d45;
+  --card:rgba(30,25,52,.78); --solid:#1e1934; --ink:#f1edff; --muted:#aea6cc; --line:#3a3260;
+  --accent:#b9a8f2; --on-accent:#1a1430; --accent-soft:#2c2452; --lav:#aca1d5;
+  --sage:#9cd0b8; --sage-soft:#1d3029; --warn:#f0b787; --warn-soft:#3a2a1f; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;min-height:100%;
+  background-image:radial-gradient(60% 45% at 12% 8%,var(--haze1),transparent 70%),radial-gradient(55% 40% at 92% 22%,var(--haze2),transparent 70%),radial-gradient(70% 50% at 50% 100%,var(--haze3),transparent 70%);
+  background-attachment:fixed;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.brand b{font-family:var(--display);font-size:15px;color:var(--ink);font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+.brand span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;backdrop-filter:blur(8px)}
+.card{background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:28px;padding:28px 22px;display:flex;flex-direction:column;gap:18px;box-shadow:0 20px 50px -30px rgba(60,40,140,.45)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(28px,7.4vw,38px);text-transform:uppercase}
+h2{font-size:clamp(21px,5.6vw,26px)}
+h3{font-size:18px}
+p{margin:0}
+.lead{color:var(--muted);font-size:16px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fact{border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--muted)}
+.fact b{display:block;font-family:var(--display);font-size:20px;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.btn{appearance:none;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:700 16px/1 var(--body);padding:18px 24px;cursor:pointer;text-align:center;text-decoration:none;display:block;box-shadow:0 10px 24px -12px var(--accent)}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);box-shadow:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.progress{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.hint{font-size:14px;color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:var(--solid);color:var(--ink);border-radius:18px;padding:15px 18px;font:500 15px/1.4 var(--body);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt:active{transform:scale(.99)}
+.opt:hover{border-color:var(--accent)}
+.opt .mark{flex:none;width:20px;height:20px;border:1.5px solid var(--muted);border-radius:50%;margin-top:1px;display:grid;place-items:center}
+.opt.multi .mark{border-radius:5px}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt[aria-pressed="true"] .mark{border-color:var(--accent);background:var(--accent)}
+.opt[aria-pressed="true"] .mark::after{content:"";width:6px;height:10px;border:solid var(--on-accent);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.nav{display:flex;gap:10px}
+.nav .btn{flex:1}
+.nav .btn.ghost{flex:0 0 auto}
+.profile{display:flex;flex-direction:column;gap:12px}
+.factor{border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--solid);display:flex;flex-direction:column;gap:10px}
+.factor.main{border-color:var(--accent);background:var(--accent-soft)}
+.tag{align-self:flex-start;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 10px}
+.factor.main .tag{background:var(--solid)}
+.mrow .track i{background:linear-gradient(90deg,var(--lav),var(--accent))!important}
+.meter{display:flex;flex-direction:column;gap:8px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 110px 34px;gap:10px;align-items:center;font-size:13px}
+.mrow .track{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.mrow .track i{display:block;height:100%;background:var(--accent)}
+.mrow span:last-child{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.note{border-radius:12px;padding:14px 16px;font-size:14px;background:var(--warn-soft);color:var(--ink);border-left:3px solid var(--warn)}
+.lessons{display:flex;flex-direction:column;gap:8px}
+.lesson{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;font-size:14px;padding:10px 0;border-top:1px solid var(--line)}
+.lesson b{color:var(--sage);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price strong{font-family:var(--display);font-size:40px;line-height:1;font-weight:700;color:var(--accent)}
+.bar i{background:linear-gradient(90deg,var(--lav),var(--accent))!important}
+.price s{color:var(--muted)}
+.price span{color:var(--muted);font-size:14px}
+.small{font-size:12px;color:var(--muted)}
+.expert{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--muted)}
+.expert .av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--sage-soft);color:var(--sage);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1392638372396376');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1392638372396376&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><b>Оля Евмина</b><span>диетолог-трихолог</span></div>
+  <main class="card" id="app" aria-live="polite"></main>
+  <p class="small">Тест не является диагнозом и не заменяет консультацию врача. Он показывает, какие факторы чаще всего стоят за похожими ответами и что стоит проверить.</p>
+</div>
+
+<script>
+/* === Налаштування === */
+const CHECKOUT_URL = "https://buy.stripe.com/bJe8wQ2hWeFYgMz8DL8EM0q"; // посилання Stripe; після оплати повертає на olaevmi.com/superhairevg/thankyou-superpage, там рахується покупка
+const PRICE = 11;          // цінність конверсії
+const CURRENCY = "USD";    // валюта конверсії
+const PRICE_LABEL = "$11"; // як ціна показується на кнопці
+/* ==================== */
+
+// Події пікселя: кожна спрацьовує один раз за візит, навіть якщо людина повертається «Назад»
+const firedEvents = new Set();
+function px(type, name, params){
+  if(firedEvents.has(name)) return; firedEvents.add(name);
+  try{ if(window.fbq) fbq(type, name, params||{}); }catch(e){}
+}
+
+const CAT = {
+  def:   {name:"Дефицитное выпадение", short:"Дефициты",
+          what:"Волосам не хватает «строительного материала». Организм отдаёт железо, белок и витамины сначала сердцу и мозгу, а фолликулы получают остатки, поэтому волосы редеют и растут тонкими.",
+          why:"Шампуни и маски работают снаружи и не дают фолликулу того, чего ему не хватает изнутри. Витамины «на глаз» часто бьют мимо реального дефицита.",
+          check:["Ферритин и железо","Витамин D","B12 и фолиевая кислота","Цинк","Общий анализ крови"],
+          lesson:["Урок 2","Анализы и добавки для волос: что сдать и как читать результаты"]},
+  thy:   {name:"Щитовидка и гормоны", short:"Щитовидка",
+          what:"Щитовидная железа задаёт темп всем процессам в теле, в том числе росту волос. Даже «пограничные» показатели или подбор дозы эутирокса могут давать диффузное выпадение, сухость и тусклость.",
+          why:"Пока гормональный фон не уравновешен, уход и процедуры дают только короткий эффект: «стало лучше - и снова началось».",
+          check:["ТТГ, свободный Т4","Антитела к ТПО","Ферритин (при проблемах со щитовидкой падает чаще)","Витамин D"],
+          lesson:["Урок 1","Топ-5 причин проблем с волосами: щитовидка, гормоны, дефициты"]},
+  post:  {name:"Гормональный переход", short:"Роды, ГВ, менопауза",
+          what:"После родов, во время долгого ГВ или около менопаузы гормоны резко меняются. Часть волос одновременно переходит в фазу выпадения, а запасы железа и витаминов часто уже истощены.",
+          why:"Здесь важно и восстановить запасы, и поддержать фолликулы на время перестройки. Один уход с этим не справится.",
+          check:["Ферритин и железо","Витамин D","B12","ТТГ (после родов щитовидка «скачет» чаще)"],
+          lesson:["Урок 1–2","Причины и анализы: как роды, ГВ и менопауза влияют на волосы"]},
+  stress:{name:"Стрессовое (телогеновое) выпадение", short:"Стресс и событие",
+          what:"Сильный стресс, болезнь, наркоз или резкая диета «выключают» часть фолликулов. Выпадение начинается через 2–4 месяца после события, поэтому связь редко замечают.",
+          why:"Если триггер позади, волосы могут восстановиться, но только когда телу хватает ресурсов. Без этого выпадение затягивается на месяцы.",
+          check:["Ферритин и железо","Витамин D","Белок в рационе","Сон и уровень стресса сейчас"],
+          lesson:["Урок 5","Как снизить влияние стресса на волосы"]},
+  andro: {name:"Наследственный тип истончения", short:"Наследственность",
+          what:"Фолликулы чувствительны к андрогенам и постепенно миниатюризируются: волосы становятся тоньше, расширяется пробор, просвечивает макушка. Это медленный процесс, и его важно не пропустить.",
+          why:"«У меня генетика» не значит, что ничего не сделать. Дефициты и гормоны часто усиливают наследственный тип, и их можно закрыть.",
+          check:["Ферритин и железо","Витамин D","ТТГ","Обсудить с врачом половые гормоны"],
+          lesson:["Урок 1 + вебинар","Причины истончения и система, которая работает"]},
+  care:  {name:"Уход и механические повреждения", short:"Уход",
+          what:"Часть проблемы может быть не в корне, а по длине: волосы обламываются от осветления, горячего фена, трения и неподходящего шампуня. Кажется, что выпадают, хотя на самом деле ломаются.",
+          why:"Дорогие маски не помогут, если шампунь не под тип кожи головы или каждый день работает плойка.",
+          check:["Тип кожи головы и частота мытья","Состав шампуня","Термозащита и укладка"],
+          lesson:["Урок 3","Внешний уход: шампуни, кондиционеры, маски"]},
+};
+
+const Q = [
+ {t:"Что беспокоит больше всего?", multi:false, o:[
+   ["Волосы сильно выпадают",{stress:1,def:1}],
+   ["Стали тонкими, хвост вдвое тоньше",{def:1,andro:1}],
+   ["Ломаются, не могу отрастить длину",{care:2,def:1}],
+   ["Жирнеют у корней, перхоть, зуд",{care:2}],
+   ["Всё вместе: выпадают, истончаются, жирнеют и ломаются",{def:2,care:1}]]},
+ {t:"Как вы замечаете выпадение?", hint:"Можно выбрать несколько", multi:true, o:[
+   ["Пряди после мытья, волосы на подушке и одежде",{stress:2,def:1}],
+   ["Выпадают короткие волоски 1–8 см",{def:2}],
+   ["Расширяется пробор, просвечивает макушка",{andro:3}],
+   ["Залысины на висках",{andro:2,thy:1}],
+   ["Явного выпадения нет, но густоты меньше",{def:1,andro:1}]]},
+ {t:"Когда это началось?", multi:false, o:[
+   ["Резко, несколько месяцев назад",{stress:2,post:1}],
+   ["Постепенно, годами",{andro:2,def:1}],
+   ["После родов или во время ГВ",{post:3,def:1}],
+   ["Около менопаузы, с возрастом",{post:2,andro:1}],
+   ["Волнами: то лучше, то снова сыплются",{def:2,thy:1}]]},
+ {t:"Что происходило за 2–6 месяцев до начала?", hint:"Можно выбрать несколько", multi:true, o:[
+   ["Сильный стресс, потеря близкого человека, переезд",{stress:3}],
+   ["Болезнь, COVID, операция или наркоз",{stress:3}],
+   ["Резкое похудение или строгая диета",{def:3,stress:1}],
+   ["Роды или окончание ГВ",{post:3}],
+   ["Ничего такого не припоминаю",{andro:1,def:1}]]},
+ {t:"Что со щитовидной железой?", multi:false, o:[
+   ["Есть диагноз (АИТ, гипотиреоз), принимаю эутирокс",{thy:4}],
+   ["Диагноза нет, но часто мёрзну, отёки, усталость",{thy:2,def:1}],
+   ["Проверяла недавно, всё хорошо",{}],
+   ["Не проверяла",{thy:1}]]},
+ {t:"Что из этого про вас?", hint:"Можно выбрать несколько", multi:true, o:[
+   ["Хроническая усталость, мало энергии",{def:2,thy:1}],
+   ["Ломкие ногти, бледная кожа",{def:2}],
+   ["Обильные месячные",{def:3}],
+   ["Судороги, плохой сон",{def:2,stress:1}],
+   ["Чувствую себя хорошо",{care:1}]]},
+ {t:"Как вы питаетесь?", multi:false, o:[
+   ["Мясо, рыбу, яйца ем регулярно",{}],
+   ["Мясо редко или я вегетарианка",{def:3}],
+   ["Часто диеты, пропускаю приёмы пищи",{def:2}],
+   ["Много сладкого и кофе, мало белка",{def:2,stress:1}]]},
+ {t:"Сдавали ли анализы именно под волосы?", multi:false, flag:true, o:[
+   ["Нет, никогда",{}, "noLabs"],
+   ["Сдавала, сказали «всё в норме»",{def:1}, "normal"],
+   ["Да, нашли дефицит",{def:3}, "foundDef"],
+   ["Не помню",{}, "noLabs"]]},
+ {t:"Что уже пробовали?", hint:"Можно выбрать несколько", multi:true, flag:true, o:[
+   ["Шампуни, маски, сыворотки",{care:1},"tried"],
+   ["Витамины «для волос», биотин",{def:1},"biotin"],
+   ["Розмарин, масла, массажная расчёска",{},"tried"],
+   ["Мезотерапию, плазму, ампулы",{},"tried"],
+   ["Миноксидил",{andro:1},"minox"],
+   ["Ещё ничего не пробовала",{},"none"]]},
+ {t:"Что есть в вашем уходе?", hint:"Можно выбрать несколько", multi:true, o:[
+   ["Крашу или осветляю",{care:2}],
+   ["Каждый день фен, плойка или утюжок",{care:2}],
+   ["Тугие причёски, тру волосы полотенцем",{care:1}],
+   ["Мою голову каждый день, потому что быстро жирнеет",{care:1}],
+   ["Ничего из этого",{}]]},
+ {t:"Есть ли редкие волосы в семье?", multi:false, o:[
+   ["Да, у мамы, бабушки или папы",{andro:3}],
+   ["Нет, в семье густые волосы",{}],
+   ["Не знаю",{andro:1}]]},
+];
+
+let step = -1;
+const ans = Q.map(()=>new Set());
+const app = document.getElementById("app");
+
+function el(html){app.innerHTML = html; const f = app.querySelector("h1,h2"); if(f){f.setAttribute("tabindex","-1"); f.focus({preventScroll:false});}}
+
+function intro(){
+  el(`<span class="eyebrow">Тест · 2 минуты</span>
+  <h1>Почему выпадают ваши волосы?</h1>
+  <p class="lead">Ответьте на 11 вопросов и узнайте, какие факторы вероятнее всего стоят за вашим выпадением и истончением, что проверить в первую очередь и почему уход до сих пор не помогал.</p>
+  <div class="facts">
+    <div class="fact"><b>2000+</b>пациенток в практике</div>
+    <div class="fact"><b>6</b>типичных причин</div>
+    <div class="fact"><b>11</b>вопросов</div>
+  </div>
+  <button class="btn" id="go">Пройти тест</button>
+  <div class="expert"><div class="av">О</div><span>Тест составлен на основе методики Оли Евминой, дипломированного диетолога-трихолога с высшим медицинским образованием (Краков).</span></div>`);
+  document.getElementById("go").onclick = ()=>{ px("trackCustom","QuizStart"); step=0; render(); };
+}
+
+function question(){
+  const q = Q[step], sel = ans[step];
+  px("trackCustom","Question_"+(step+1), {question: step+1});
+  el(`<div class="progress"><span>${step+1} из ${Q.length}</span><div class="bar"><i style="width:${(step+1)/Q.length*100}%"></i></div></div>
+  <h2>${q.t}</h2>${q.hint?`<p class="hint">${q.hint}</p>`:""}
+  <div class="opts">${q.o.map((o,i)=>`<button type="button" id="q${step}o${i}" class="opt ${q.multi?"multi":""}" aria-pressed="${sel.has(i)}" data-i="${i}"><span class="mark"></span><span>${o[0]}</span></button>`).join("")}</div>
+  <div class="nav"><button class="btn ghost" id="back">Назад</button><button class="btn" id="next" ${sel.size?"":"disabled"}>Далее</button></div>`);
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;
+    if(q.multi){
+      const excl = /Ничего|Ещё ничего|Чувствую себя хорошо|Ничего такого/.test(q.o[i][0]);
+      if(sel.has(i)) sel.delete(i); else {
+        if(excl) sel.clear(); else q.o.forEach((o,j)=>{ if(/Ничего|Ещё ничего|Чувствую себя хорошо|Ничего такого/.test(o[0])) sel.delete(j); });
+        sel.add(i);
+      }
+      app.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",sel.has(+x.dataset.i)));
+      document.getElementById("next").disabled=!sel.size;
+    } else { sel.clear(); sel.add(i); app.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",sel.has(+x.dataset.i))); document.getElementById("next").disabled=false; }
+  });
+  document.getElementById("back").onclick=()=>{step--;render();};
+  document.getElementById("next").onclick=()=>{ if(sel.size){step++;render();} };
+}
+
+function compute(){
+  const s={def:0,thy:0,post:0,stress:0,andro:0,care:0}, flags=new Set();
+  Q.forEach((q,qi)=>ans[qi].forEach(i=>{const [,w,f]=q.o[i]; for(const k in w) s[k]+=w[k]; if(f) flags.add(f);}));
+  const max={def:0,thy:0,post:0,stress:0,andro:0,care:0};
+  Q.forEach(q=>{ if(q.multi){ for(const k in max) max[k]+=q.o.reduce((a,o)=>a+(o[1][k]||0),0);} else { for(const k in max) max[k]+=Math.max(0,...q.o.map(o=>o[1][k]||0)); } });
+  const pct={}; for(const k in s) pct[k]=Math.round(Math.min(1,s[k]/(max[k]*0.55))*100);
+  const order=Object.keys(s).sort((a,b)=>pct[b]-pct[a]||s[b]-s[a]);
+  return {s,pct,order,flags};
+}
+
+function result(){
+  const {pct,order,flags}=compute();
+  const top=order[0], second=pct[order[1]]>=40?order[1]:null;
+  const main=CAT[top], sec=second?CAT[second]:null;
+  const notes=[];
+  if(flags.has("noLabs")) notes.push("Вы ещё не сдавали анализы под волосы. Так приходит почти половина участниц, которые прошли проверку анализов. Без них невозможно понять, какого именно дефицита не хватает.");
+  if(flags.has("normal")) notes.push("«В норме» по референсу лаборатории ещё не значит норма для волос. Для фолликулов Оля оценивает анализы по функциональным оптимумам, и они выше.");
+  if(flags.has("biotin")) notes.push("Большие дозы биотина искажают результаты некоторых анализов, в том числе на щитовидку. Перед сдачей крови его обычно прекращают за несколько дней, уточните это у врача.");
+  if(flags.has("minox")) notes.push("Миноксидил стимулирует рост, но не закрывает дефициты. Если результата нет месяцами, причину стоит искать глубже.");
+  const lessons=[main.lesson]; if(sec && sec.lesson[0]!==main.lesson[0]) lessons.push(sec.lesson);
+  if(!lessons.some(l=>l[0]==="Урок 2")) lessons.push(CAT.def.lesson);
+  const profile=`${top}${second?"_"+second:""}`;
+  const href=`${CHECKOUT_URL}?utm_source=quiz&utm_medium=result&utm_content=${profile}&client_reference_id=quiz_${profile}`;
+  px("trackCustom","QuizResult", {profile: profile});
+  el(`<span class="eyebrow">Ваш результат</span>
+  <h2>${sec?`${main.name} + ${sec.short.toLowerCase()}`:main.name}</h2>
+  <p class="lead">Вероятнее всего, у вас сочетаются несколько факторов. Вот как они распределились по вашим ответам:</p>
+  <div class="meter">${order.map(k=>`<div class="mrow"><span>${CAT[k].short}</span><span class="track"><i style="width:${pct[k]}%"></i></span><span>${pct[k]}%</span></div>`).join("")}</div>
+  <div class="profile">
+    <div class="factor main"><span class="tag">Главный фактор</span><h3>${main.name}</h3><p>${main.what}</p><p><b>Почему уход не помогал.</b> ${main.why}</p>
+      <div><b>Что стоит проверить:</b><ul class="clean">${main.check.map(c=>`<li>${c}</li>`).join("")}</ul></div></div>
+    ${sec?`<div class="factor"><span class="tag">Усиливает проблему</span><h3>${sec.name}</h3><p>${sec.what}</p></div>`:""}
+  </div>
+  ${notes.map(n=>`<div class="note">${n}</div>`).join("")}
+  <h3>Что дальше</h3>
+  <p>У выпадения почти никогда не бывает одной причины, поэтому отдельные средства дают «стало лучше - и снова началось». На 5-дневном интенсиве «Роскошные волосы» Оля объясняет, как найти именно вашу причину: какие анализы сдать, как их читать и что изменить в питании и уходе.</p>
+  <div class="lessons"><b class="small">Самые важные уроки для вашего профиля</b>${lessons.map(l=>`<div class="lesson"><b>${l[0]}</b><span>${l[1]}</span></div>`).join("")}
+    <div class="lesson"><b>Бонусы</b><span>Чек-лист оценки повреждения волос, меню для здоровья волос, гайд по шампуням и маскам</span></div></div>
+  <div class="price"><strong>${PRICE_LABEL}</strong><span>5 видеоуроков + вебинар с записью</span></div>
+  <a class="btn" id="buy" href="${href}" data-profile="${profile}">Присоединиться к интенсиву за ${PRICE_LABEL}</a>
+  <button class="btn ghost" id="again">Пройти тест ещё раз</button>
+  <p class="small">Результат теста не является диагнозом. Анализы назначает и трактует врач; интенсив помогает разобраться, что спрашивать и на что обратить внимание.</p>`);
+  document.getElementById("again").onclick=()=>{ans.forEach(a=>a.clear());step=-1;render();};
+  // InitiateCheckout при переході на Stripe: спершу відправляємо подію, потім відкриваємо оплату
+  document.getElementById("buy").addEventListener("click",function(e){
+    e.preventDefault(); const url=this.href;
+    try{ if(window.fbq) fbq("track","InitiateCheckout",{value:PRICE,currency:CURRENCY,content_name:"Інтенсив «Розкішне волосся»",content_category:"quiz",num_items:1,profile:this.dataset.profile}); }catch(err){}
+    setTimeout(function(){ window.location.href=url; },350);
+  });
+}
+
+function render(){ if(step<0) intro(); else if(step>=Q.length) result(); else question(); window.scrollTo({top:0}); }
+render();
+</script>
+</body>
+</html>
